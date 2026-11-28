@@ -5,7 +5,7 @@
 model {
   system = domain 'full-stack-fastapi-template' {
     proxy = service 'proxy' {  // compose.yml:3
-      technology 'traefik:3.6'
+      technology 'traefik:v3.7'
       metadata {
         otel_service 'proxy'
         resource 'proxy'
@@ -37,7 +37,7 @@ model {
         resource 'mailpit'
       }
     }
-    Sentry = infra 'Sentry' {  // backend/pyproject.toml:19
+    Sentry = infra 'Sentry' {  // backend/pyproject.toml:18
       technology 'Sentry'
       metadata {
         resource 'Sentry'
