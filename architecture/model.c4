@@ -14,6 +14,7 @@ model {
     db = datastore 'db' {  // compose.yml:20
       technology 'postgres:18'
       metadata {
+        only_writes_from 'backend' // from the project's docs (portal #468)
         resource 'db'
       }
     }
@@ -46,6 +47,7 @@ model {
     frontend = service 'frontend' {  // frontend/package.json:1
       technology 'TypeScript'
       metadata {
+        never_calls 'db' // from the project's docs (portal #468)
         code 'frontend/**'
         otel_service 'frontend'
         resource 'frontend'
